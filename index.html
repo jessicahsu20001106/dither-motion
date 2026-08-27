@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dither Motion — turn a photo into an animated dither effect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-dots" aria-hidden="true"></div>
+  <div class="topbar-row">
+    <div class="wordmark">
+      <span>dither</span>
+    </div>
+    <button id="themeToggle" class="theme-switch" type="button" role="switch" aria-label="Switch to dark mode">
+      <svg class="ts-icon ts-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      <svg class="ts-icon ts-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+      <span class="ts-knob" aria-hidden="true"></span>
+    </button>
+  </div>
+  <div class="hero-text">
+    <p class="subtitle">Upload a photo, get a live animated dither, ASCII, or block effect. Tweak it, download a frame, ship it.</p>
+  </div>
+</header>
+
+<main>
+  <section class="stage card">
+    <div id="dropzone" class="dropzone">
+      <input type="file" id="fileInput" accept="image/*" hidden>
+      <div class="dropzone-inner">
+        <span class="dropzone-title">Drag a photo here, or click to upload</span>
+        <span class="dropzone-hint">JPG or PNG. Square or landscape works best.</span>
+      </div>
+      <canvas id="canvas"></canvas>
+    </div>
+  </section>
+
+  <aside class="panel card">
+    <div class="control-group">
+      <label class="control-label">Render mode</label>
+      <div class="segmented">
+        <button class="seg-btn" data-mode="dot">Dots</button>
+        <button class="seg-btn" data-mode="ascii">ASCII</button>
+        <button class="seg-btn active" data-mode="block">Blocks</button>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Cell size <span id="cellSizeOut">2</span>px</label>
+      <input type="range" id="cellSize" min="2" max="20" value="2" step="1">
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Contrast / threshold <span id="contrastOut">36</span></label>
+      <input type="range" id="contrast" min="-50" max="50" value="36" step="1">
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Noise amount <span id="noiseOut">30</span></label>
+      <input type="range" id="noiseAmount" min="0" max="100" value="30" step="1">
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Animation speed <span id="speedOut">2</span></label>
+      <input type="range" id="speed" min="0" max="10" value="2" step="1">
+    </div>
+
+    <div class="control-group toggle-row">
+      <label class="control-label" for="animToggle">Animate</label>
+      <input type="checkbox" id="animToggle" checked>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Color</label>
+      <div class="color-row">
+        <button class="color-swatch auto-swatch" data-color="auto" aria-label="Match site theme"></button>
+        <button class="color-swatch active" style="background:var(--swatch-blue)" aria-label="Blue"></button>
+        <button class="color-swatch" style="background:var(--swatch-indigo)" aria-label="Indigo"></button>
+        <button class="color-swatch" style="background:var(--swatch-teal)" aria-label="Teal"></button>
+        <button class="color-swatch" style="background:var(--swatch-amber)" aria-label="Amber"></button>
+        <button class="color-swatch" style="background:var(--swatch-rose)" aria-label="Rose"></button>
+        <button class="color-swatch" style="background:var(--swatch-ink)" aria-label="Ink"></button>
+        <label class="color-swatch custom-swatch" title="Pick a custom color">
+          <input type="color" id="customColor" value="#5BACEA" aria-label="Pick a custom color">
+        </label>
+      </div>
+    </div>
+
+    <div class="control-group">
+      <label class="control-label">Save as</label>
+      <div class="segmented">
+        <button class="seg-btn fmt-btn active" data-fmt="png">PNG</button>
+        <button class="seg-btn fmt-btn" data-fmt="gif">GIF</button>
+      </div>
+    </div>
+
+    <button id="downloadBtn" class="pill-btn pill-btn-primary" disabled>Download PNG</button>
+    <button id="resetBtn" class="pill-btn pill-btn-outline">Upload a different photo</button>
+  </aside>
+</main>
+
+<script src="gifenc.js"></script>
+<script src="press.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
