@@ -1,49 +1,69 @@
 # dither / motion
 
-Upload a photo and turn it into an animated dithered, ASCII, or block-pixel effect, live in the browser. Plain vanilla JS + canvas, no build tools, no dependencies.
+Upload a photo and turn it into an animated dithered, ASCII, or block-pixel
+effect, live in the browser. Plain vanilla JS + canvas — no build step, no
+dependencies.
+
+**Live:** https://dither-motion-chi.vercel.app/
 
 ## Features
 
-- Drag-and-drop or click to upload a photo
+- Drag-and-drop or click to upload a photo — fits any aspect ratio, never cropped
 - Three render modes: dots / ASCII / blocks
-- Adjustable cell size, contrast, noise amount, and animation speed
-- Five preset colors
-- Download the current frame as a PNG
+- Adjustable cell size, contrast / threshold, noise amount, and animation speed
+- Colour: a six-swatch palette, a "match theme" auto option, or a custom colour picker
+- Light / dark theme toggle
+- Export the current frame as a **PNG**, or the animation as a seamless looping **GIF**
+- Subtle press feedback on buttons; respects `prefers-reduced-motion`
 
 ## Run it locally
 
-This is a static site, no `npm install` needed. Serve it with any local server, for example:
+Static site — no `npm install`. Serve it with any local server:
 
-```
+```bash
 cd dither-motion
 python3 -m http.server 8000
 ```
 
-Then open http://localhost:8000 in your browser.
+Then open http://localhost:8000.
 
-(Don't just double-click index.html — the browser blocks image reads over the `file://` protocol. You need a local server.)
+(Don't just double-click `index.html` — the browser blocks image reads over the
+`file://` protocol, so you need a local server.)
 
-## Deploy to Vercel
+## Deploy
 
-1. Create a new repository on GitHub and push this folder's contents:
-   ```
-   git init
-   git add .
-   git commit -m "init"
-   git branch -M main
-   git remote add origin https://github.com/your-username/repo-name.git
-   git push -u origin main
-   ```
-2. Go to vercel.com and sign in with GitHub
-3. Click "Add New Project" and select this repo
-4. Set Framework Preset to "Other" (it's a static site, no build command needed)
-5. Click Deploy — you'll get a `.vercel.app` URL within seconds
+It's a static site, so any static host works. This copy runs on Vercel with the
+GitHub repo connected: every push to `main` redeploys automatically, and
+branches / pull requests get their own preview URLs.
 
-Every push to `main` after that triggers an automatic redeploy.
+To deploy your own fork:
+
+1. Push the repo to GitHub.
+2. Import it at [vercel.com/new](https://vercel.com/new) — Framework Preset
+   **Other**, no build command, output directory `.`.
+3. Deploy.
 
 ## How it works
 
-- The uploaded photo is drawn onto a hidden canvas, and the brightness at the center of each grid cell is sampled
-- A 4x4 Bayer matrix (an ordered dithering threshold table) decides whether each cell draws a dot/character or not
-- A simple combination of sine waves simulates noise, shifting the brightness values over time so the image keeps a subtle motion
-- Adjusting cell size or contrast re-samples the photo; adjusting noise or speed only affects the animation, no re-sampling needed
+- The photo is drawn to an offscreen canvas and the brightness at the centre of
+  each grid cell is sampled into a luminance grid.
+- A 4×4 Bayer matrix (an ordered-dither threshold table) decides whether each
+  cell paints a dot / character / block.
+- A combination of sine waves adds per-cell noise that drifts over time, which is
+  what gives the image its motion.
+- Changing cell size or contrast re-samples the photo; changing noise or speed
+  only affects the animation loop, no re-sampling needed.
+- **GIF export** steps the animation frame by frame, captures each one into a
+  downscaled buffer, then plays them forward-then-reversed for a seamless loop.
+  Encoding (median-cut palette + LZW) lives in `gifenc.js`, a small
+  self-contained module — no external library.
+
+## Files
+
+| File | |
+|---|---|
+| `index.html` | markup |
+| `style.css` | styling and theme tokens |
+| `script.js` | upload, render loop, controls, PNG / GIF export |
+| `gifenc.js` | minimal animated-GIF encoder (median cut + LZW) |
+| `press.js` | shared button press-feedback interaction |
