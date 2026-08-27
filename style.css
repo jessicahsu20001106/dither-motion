@@ -23,15 +23,15 @@
   --panel: #f6f6f7;
   --line: #e3e3e6;
   --line-soft: #ececee;
-  --text: #131316;
+  --text: #171717;
   --text-dim: #6b6b72;
   --text-faint: #a4a4aa;
-  --accent: #5BACEA;
+  --accent: var(--text);
   --accent-text: #ffffff;
-  --canvas-fg: #131316;
+  --canvas-fg: #171717;
 
   /* dither swatch palette — one harmonious family anchored on --accent */
-  --swatch-ink: #131316;
+  --swatch-ink: #171717;
   --swatch-blue: #5BACEA;
   --swatch-indigo: #4C6FB1;
   --swatch-teal: #3AA893;
@@ -50,7 +50,7 @@
   --text: #f2f2f3;
   --text-dim: #96969c;
   --text-faint: #5c5c62;
-  --accent: #5BACEA;
+  --accent: var(--text);
   --accent-text: #0b0b0d;
   --canvas-fg: #f2f2f3;
 }
@@ -252,13 +252,15 @@ canvas{
 
 .control-label{
   font-size:12px;
-  font-weight:500;
+  font-weight:400;
   color:var(--text-dim);
+  letter-spacing:0.005em;
 }
 
+/* value gets emphasis from colour, not weight */
 .control-label span{
   color:var(--text);
-  font-weight:600;
+  font-weight:500;
 }
 
 input[type="range"]{
@@ -272,21 +274,26 @@ input[type="range"]{
 
 input[type="range"]::-webkit-slider-thumb{
   -webkit-appearance:none;
-  width:14px;
-  height:14px;
+  width:13px;
+  height:13px;
   border-radius:50%;
-  background:var(--accent);
+  background:var(--bg);
   cursor:pointer;
-  border:2px solid var(--bg);
-  box-shadow:0 0 0 1px var(--accent);
+  border:1px solid var(--text-faint);
+  box-shadow:0 1px 2px rgba(0, 0, 0, 0.12);
+}
+
+input[type="range"]:hover::-webkit-slider-thumb{
+  border-color:var(--text-dim);
 }
 
 input[type="range"]::-moz-range-thumb{
-  width:14px;
-  height:14px;
+  width:13px;
+  height:13px;
   border-radius:50%;
-  background:var(--accent);
-  border:2px solid var(--bg);
+  background:var(--bg);
+  border:1px solid var(--text-faint);
+  box-shadow:0 1px 2px rgba(0, 0, 0, 0.12);
   cursor:pointer;
 }
 
@@ -349,7 +356,7 @@ input[type="checkbox"]{
 }
 
 .auto-swatch{
-  background:linear-gradient(135deg, #ffffff 50%, #161615 50%);
+  background:linear-gradient(135deg, #ffffff 50%, #171717 50%);
 }
 
 .custom-swatch{
